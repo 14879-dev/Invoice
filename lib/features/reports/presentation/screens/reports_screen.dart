@@ -4,7 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/shared_widgets.dart';
-import '../../../company/presentation/providers/company_provider.dart';
+import '../../../../core/providers/app_settings_provider.dart';
 import '../../../dashboard/presentation/providers/dashboard_provider.dart';
 import '../../../invoices/presentation/providers/invoices_provider.dart';
 
@@ -21,8 +21,8 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final company = ref.watch(companyProvider).valueOrNull;
-    final symbol = company?.currencySymbol ?? '\$';
+    final settings = ref.watch(appSettingsProvider);
+    final symbol = settings.currencySymbol;
     
     // For a real app we would query the database with date filters based on _timeRange.
     // Here we use the dashboard stats and invoices provider to simulate reports.

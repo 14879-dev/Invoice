@@ -9,6 +9,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/shared_widgets.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../../core/providers/app_settings_provider.dart';
 import '../../../company/presentation/providers/company_provider.dart';
 import '../../../customers/presentation/providers/customers_provider.dart';
 import '../../../products/presentation/providers/products_provider.dart';
@@ -193,8 +194,8 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
         grandTotal: _grandTotal,
         notes: _notesCtrl.text.trim(),
         terms: _termsCtrl.text.trim(),
-        currency: company?.currency ?? 'USD',
-        currencySymbol: company?.currencySymbol ?? '\$',
+        currency: ref.read(appSettingsProvider).currency,
+        currencySymbol: ref.read(appSettingsProvider).currencySymbol,
         createdAt: '', // set in repo
         updatedAt: '',
         items: _items,
@@ -226,7 +227,7 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
     final customers = ref.watch(customersProvider).valueOrNull ?? [];
     final products = ref.watch(productsProvider).valueOrNull ?? [];
     final company = ref.watch(companyProvider).valueOrNull;
-    final symbol = company?.currencySymbol ?? '\$';
+    final symbol = ref.watch(appSettingsProvider).currencySymbol;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
