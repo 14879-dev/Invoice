@@ -35,7 +35,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final notifier = RouterNotifier(ref);
 
   return GoRouter(
-    initialLocation: '/splash',
+    initialLocation: '/',
     refreshListenable: notifier,
     debugLogDiagnostics: false,
     redirect: (context, state) async {
@@ -50,12 +50,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isLoading = authState.isLoading;
       final isLoggedIn = authState.valueOrNull != null;
 
-      if (isLoading) {
-        if (_isAuthOnlyRoute(location)) return null;
-        return '/splash';
-      }
+      if (isLoading) return null;   // keep current screen while loading
 
-      if (location == '/splash') {
+      if (location == '/') {
         return isLoggedIn ? '/home' : '/login';
       }
 
@@ -65,7 +62,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: '/splash', builder: (_, __) => const _SplashScreen()),
+      GoRoute(path: '/', redirect: (_, __) async => null),
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
@@ -145,34 +142,11 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 bool _isPublicRoute(String loc) =>
     loc == '/login' || loc == '/register' || loc == '/forgot-password' ||
-    loc == '/onboarding' || loc == '/splash';
+    loc == '/onboarding' || loc == '/';
 
 bool _isAuthOnlyRoute(String loc) =>
     loc == '/login' || loc == '/register' || loc == '/forgot-password';
 
 Page<void> _noTransitionPage(Widget child) {
   return NoTransitionPage<void>(child: child);
-}
-
-class _SplashScreen extends StatelessWidget {
-  const _SplashScreen();
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.navyDark,
-      body: Container(
-        decoration: const BoxDecoration(gradient: AppColors.navyGradient),
-        child: Center(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: Image.asset(
-              'assets/images/app_icon.png',
-              width: 120,
-              height: 120,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
