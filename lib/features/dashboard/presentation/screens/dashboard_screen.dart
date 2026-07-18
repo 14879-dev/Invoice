@@ -189,20 +189,15 @@ class _RevenueCard extends StatelessWidget {
     return GlassContainer(
       borderRadius: 24,
       padding: const EdgeInsets.all(24),
-      gradient: const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0x33FFFFFF), Color(0x0DFFFFFF)],
-      ),
       isDark: isDark,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Text('Total Revenue',
+              Text('Total Revenue',
                   style: TextStyle(
-                      color: AppColors.textSecondaryDark,
+                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                       fontSize: 13,
                       fontWeight: FontWeight.w500)),
               const Spacer(),
@@ -229,10 +224,10 @@ class _RevenueCard extends StatelessWidget {
             value: stats.totalRevenue,
             prefix: '\$',
             decimals: 2,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 36,
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: isDark ? Colors.white : AppColors.textPrimaryLight,
               letterSpacing: -1,
             ),
           ),
@@ -243,18 +238,21 @@ class _RevenueCard extends StatelessWidget {
                 label: 'Pending',
                 value: CurrencyFormatter.formatCompact(stats.pendingAmount),
                 color: AppColors.amber,
+                isDark: isDark,
               ),
               const SizedBox(width: 24),
               _MiniStat(
                 label: 'Overdue',
                 value: '${stats.overdueCount}',
                 color: AppColors.coral,
+                isDark: isDark,
               ),
               const SizedBox(width: 24),
               _MiniStat(
                 label: 'Invoices',
                 value: '${stats.totalInvoices}',
                 color: AppColors.accentBlue,
+                isDark: isDark,
               ),
             ],
           ),
@@ -265,10 +263,11 @@ class _RevenueCard extends StatelessWidget {
 }
 
 class _MiniStat extends StatelessWidget {
-  const _MiniStat({required this.label, required this.value, required this.color});
+  const _MiniStat({required this.label, required this.value, required this.color, required this.isDark});
   final String label;
   final String value;
   final Color color;
+  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
@@ -277,10 +276,13 @@ class _MiniStat extends StatelessWidget {
       children: [
         Text(value,
             style: TextStyle(
-                color: color, fontSize: 16, fontWeight: FontWeight.w700)),
+                color: isDark ? color : Color.lerp(color, Colors.black, 0.45), 
+                fontSize: 16, 
+                fontWeight: FontWeight.w700)),
         Text(label,
-            style: const TextStyle(
-                color: AppColors.textSecondaryDark, fontSize: 11)),
+            style: TextStyle(
+                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, 
+                fontSize: 11)),
       ],
     );
   }
@@ -389,11 +391,11 @@ class _StatTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(value,
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+                  style: TextStyle(
+                      color: isDark ? Colors.white : AppColors.textPrimaryLight, fontSize: 20, fontWeight: FontWeight.w700)),
               Text(label,
-                  style: const TextStyle(
-                      color: AppColors.textSecondaryDark, fontSize: 11)),
+                  style: TextStyle(
+                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 11)),
             ],
           ),
         ],
@@ -421,11 +423,11 @@ class _MiniChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Revenue Trend',
+          Text('Revenue Trend',
               style: TextStyle(
-                  color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600)),
-          const Text('Last 6 months',
-              style: TextStyle(color: AppColors.textSecondaryDark, fontSize: 12)),
+                  color: isDark ? Colors.white : AppColors.textPrimaryLight, fontSize: 15, fontWeight: FontWeight.w600)),
+          Text('Last 6 months',
+              style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 12)),
           const SizedBox(height: 16),
           SizedBox(
             height: 100,
@@ -504,15 +506,15 @@ class _ActivityItem extends StatelessWidget {
                 children: [
                   Text(
                     item['customer_name'] as String? ?? 'Customer',
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                        color: isDark ? Colors.white : AppColors.textPrimaryLight, fontSize: 14, fontWeight: FontWeight.w600),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
                     item['invoice_number'] as String? ?? '',
-                    style: const TextStyle(
-                        color: AppColors.textSecondaryDark, fontSize: 12),
+                    style: TextStyle(
+                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 12),
                   ),
                 ],
               ),
@@ -523,7 +525,9 @@ class _ActivityItem extends StatelessWidget {
                 Text(
                   '$symbol${amount.toStringAsFixed(2)}',
                   style: TextStyle(
-                    color: status == 'paid' ? AppColors.mintGreen : Colors.white,
+                    color: status == 'paid' 
+                        ? (isDark ? AppColors.mintGreen : Color.lerp(AppColors.mintGreen, Colors.black, 0.45)) 
+                        : (isDark ? Colors.white : AppColors.textPrimaryLight),
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
