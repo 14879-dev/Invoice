@@ -311,7 +311,7 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
                     : const Text('Save Profile'),
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 120),
           ],
         ),
       ),

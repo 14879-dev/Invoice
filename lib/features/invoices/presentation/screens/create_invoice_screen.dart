@@ -419,7 +419,7 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
                             : Text(widget.invoiceId == null ? 'Save Draft & View' : 'Update Invoice'),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 120),
                   ],
                 ),
               ),

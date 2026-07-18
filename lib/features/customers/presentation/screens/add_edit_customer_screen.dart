@@ -188,7 +188,7 @@ class _AddEditCustomerScreenState extends ConsumerState<AddEditCustomerScreen> {
                               : const Text('Save Customer'),
                         ),
                       ),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 120),
                     ],
                   ),
                 ),

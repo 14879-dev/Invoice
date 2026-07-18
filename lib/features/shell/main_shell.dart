@@ -160,21 +160,20 @@ class _TabButton extends StatelessWidget {
             AnimatedContainer(
               duration: const Duration(milliseconds: 250),
               curve: Curves.easeOutCubic,
-              width: isSelected ? 44 : 0,
-              height: isSelected ? 32 : 0,
-              decoration: isSelected
-                  ? BoxDecoration(
-                      color: AppColors.accentBlueLight,
-                      borderRadius: BorderRadius.circular(10),
-                    )
-                  : null,
-              child: Icon(
-                item.icon,
-                color: isSelected ? primaryColor : unselectedColor,
-                size: 20,
+              width: 44,
+              height: 32,
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.accentBlueLight : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Center(
+                child: Icon(
+                  item.icon,
+                  color: isSelected ? primaryColor : unselectedColor,
+                  size: 20,
+                ),
               ),
             ),
-            if (!isSelected) Icon(item.icon, color: unselectedColor, size: 20),
             const SizedBox(height: 2),
             Text(
               item.label,
