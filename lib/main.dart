@@ -39,7 +39,17 @@ class InvoiceFlowApp extends ConsumerWidget {
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system, // Will adapt to system preference
       routerConfig: router,
+      scrollBehavior: const _NoOverscrollBehavior(),
       debugShowCheckedModeBanner: false,
     );
+  }
+}
+
+class _NoOverscrollBehavior extends ScrollBehavior {
+  const _NoOverscrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
+    return child;
   }
 }

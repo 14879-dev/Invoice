@@ -164,38 +164,20 @@ class _SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.navyDark,
       body: Container(
         decoration: const BoxDecoration(gradient: AppColors.navyGradient),
-        child: const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _AppLogo(),
-              SizedBox(height: 24),
-              SizedBox(
-                width: 24, height: 24,
-                child: CircularProgressIndicator(color: AppColors.accentBlue, strokeWidth: 2),
-              ),
-            ],
+        child: Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: Image.asset(
+              'assets/images/app_icon.png',
+              width: 120,
+              height: 120,
+            ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _AppLogo extends StatelessWidget {
-  const _AppLogo();
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 72, height: 72,
-      decoration: BoxDecoration(
-        gradient: AppColors.accentGradient,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(color: AppColors.accentBlue.withOpacity(0.4), blurRadius: 20, offset: const Offset(0, 8))],
-      ),
-      child: const Icon(Icons.receipt_long_rounded, color: Colors.white, size: 36),
     );
   }
 }
