@@ -75,11 +75,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: '/home',
-            pageBuilder: (_, __) => _fadePage(const DashboardScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const DashboardScreen()),
           ),
           GoRoute(
             path: '/invoices',
-            pageBuilder: (_, __) => _fadePage(const InvoicesListScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const InvoicesListScreen()),
             routes: [
               GoRoute(path: 'new', builder: (_, __) => const CreateInvoiceScreen()),
               GoRoute(
@@ -100,7 +100,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/customers',
-            pageBuilder: (_, __) => _fadePage(const CustomersListScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const CustomersListScreen()),
             routes: [
               GoRoute(path: 'new', builder: (_, __) => const AddEditCustomerScreen()),
               GoRoute(
@@ -117,7 +117,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/products',
-            pageBuilder: (_, __) => _fadePage(const ProductsListScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const ProductsListScreen()),
             routes: [
               GoRoute(path: 'new', builder: (_, __) => const AddEditProductScreen()),
               GoRoute(
@@ -128,11 +128,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/reports',
-            pageBuilder: (_, __) => _fadePage(const ReportsScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const ReportsScreen()),
           ),
           GoRoute(
             path: '/settings',
-            pageBuilder: (_, __) => _fadePage(const SettingsScreen()),
+            pageBuilder: (_, __) => _noTransitionPage(const SettingsScreen()),
             routes: [
               GoRoute(path: 'company', builder: (_, __) => const CompanyProfileScreen()),
             ],
@@ -150,13 +150,8 @@ bool _isPublicRoute(String loc) =>
 bool _isAuthOnlyRoute(String loc) =>
     loc == '/login' || loc == '/register' || loc == '/forgot-password';
 
-CustomTransitionPage<void> _fadePage(Widget child) {
-  return CustomTransitionPage(
-    child: child,
-    transitionsBuilder: (_, anim, __, child) =>
-        FadeTransition(opacity: anim, child: child),
-    transitionDuration: const Duration(milliseconds: 220),
-  );
+Page<void> _noTransitionPage(Widget child) {
+  return NoTransitionPage<void>(child: child);
 }
 
 class _SplashScreen extends StatelessWidget {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
@@ -75,7 +74,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                               color: AppColors.mintGreen,
                               isDark: isDark,
                               icon: Icons.trending_up,
-                            ).animate().fadeIn().slideX(begin: -0.1),
+                            ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
@@ -86,7 +85,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                               color: AppColors.amber,
                               isDark: isDark,
                               icon: Icons.pending_actions,
-                            ).animate(delay: 100.ms).fadeIn().slideX(begin: 0.1),
+                            ),
                           ),
                         ],
                       ),
@@ -107,7 +106,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                             _buildStatusRow('Draft', invoices.where((i) => i.status == 'draft').length, invoices.length, AppColors.textSecondaryDark),
                           ],
                         ),
-                      ).animate(delay: 200.ms).fadeIn().slideY(begin: 0.1),
+                      ),
                       const SizedBox(height: 24),
                       
                       // Action buttons
@@ -141,7 +140,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                             ),
                           ),
                         ],
-                      ).animate(delay: 300.ms).fadeIn().slideY(begin: 0.1),
+                      ),
                       
                       const SizedBox(height: 100),
                     ],

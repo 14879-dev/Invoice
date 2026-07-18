@@ -1,6 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -33,6 +32,11 @@ class DashboardScreen extends ConsumerWidget {
                 expandedHeight: 0,
                 floating: true,
                 backgroundColor: Colors.transparent,
+                surfaceTintColor: Colors.transparent,
+                shadowColor: Colors.transparent,
+                scrolledUnderElevation: 0,
+                elevation: 0,
+                forceElevated: false,
                 title: Row(
                   children: [
                     Column(
@@ -127,21 +131,17 @@ class _DashboardContent extends StatelessWidget {
       children: [
         const SizedBox(height: 16),
         // Revenue card
-        _RevenueCard(stats: stats, isDark: isDark)
-            .animate().fadeIn(duration: 500.ms).slideY(begin: 0.15, end: 0),
+        _RevenueCard(stats: stats, isDark: isDark),
         const SizedBox(height: 16),
         // Quick actions
-        _QuickActions()
-            .animate(delay: 100.ms).fadeIn(duration: 400.ms).slideY(begin: 0.15, end: 0),
+        _QuickActions(),
         const SizedBox(height: 20),
         // Stat tiles row
-        _StatTilesRow(stats: stats, isDark: isDark)
-            .animate(delay: 200.ms).fadeIn(duration: 400.ms),
+        _StatTilesRow(stats: stats, isDark: isDark),
         const SizedBox(height: 20),
         // Mini chart
         if (stats.monthlySales.isNotEmpty && stats.monthlySales.any((v) => v > 0))
-          _MiniChartCard(monthlySales: stats.monthlySales, isDark: isDark)
-              .animate(delay: 250.ms).fadeIn(duration: 400.ms),
+          _MiniChartCard(monthlySales: stats.monthlySales, isDark: isDark),
         const SizedBox(height: 20),
         // Recent activity
         Padding(
@@ -170,10 +170,7 @@ class _DashboardContent extends StatelessWidget {
           )
         else
           ...stats.recentActivity.asMap().entries.map((entry) =>
-              _ActivityItem(item: entry.value, isDark: isDark)
-                  .animate(delay: (300 + entry.key * 50).ms)
-                  .fadeIn(duration: 300.ms)
-                  .slideX(begin: 0.1, end: 0)),
+              _ActivityItem(item: entry.value, isDark: isDark)),
       ],
     );
   }
