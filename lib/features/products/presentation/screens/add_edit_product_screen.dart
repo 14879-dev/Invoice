@@ -6,6 +6,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/shared_widgets.dart';
 import '../../../../core/providers/app_settings_provider.dart';
+import '../../../company/presentation/providers/company_provider.dart';
 import '../providers/products_provider.dart';
 
 class AddEditProductScreen extends ConsumerStatefulWidget {
