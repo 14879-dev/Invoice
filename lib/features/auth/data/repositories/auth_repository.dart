@@ -124,6 +124,25 @@ class AuthRepository {
     return userId != null;
   }
 
+  // ─── Profile Update ──────────────────────────────────────────────────────
+
+  Future<UserModel> updateProfile({
+    required String userId,
+    required String name,
+    required String phone,
+  }) async {
+    final db = await DatabaseHelper.instance.database;
+    final now = DateTime.now().toIso8601String();
+    await db.update(
+      'users',
+      {'name': name.trim(), 'phone': phone.trim(), 'updated_at': now},
+      where: 'id = ?',
+      whereArgs: [userId],
+    );
+    final results = await db.query('users', where: 'id = ?', whereArgs: [userId], limit: 1);
+    return UserModel.fromMap(results.first);
+  }
+
   // ─── Password Update ─────────────────────────────────────────────────────
 
   Future<void> updatePassword({

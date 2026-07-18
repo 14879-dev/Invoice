@@ -144,6 +144,15 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     state = const AsyncValue.data(null);
   }
 
+  // ─── Update Profile ────────────────────────────────────────────────────
+
+  Future<void> updateProfile({required String name, required String phone}) async {
+    final user = currentUser;
+    if (user == null) throw Exception('Not logged in');
+    final updated = await _repository.updateProfile(userId: user.id, name: name, phone: phone);
+    state = AsyncValue.data(updated);
+  }
+
   // ─── Update Password ───────────────────────────────────────────────────
 
   Future<void> updatePassword({

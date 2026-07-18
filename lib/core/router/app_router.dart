@@ -62,7 +62,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: '/', redirect: (_, __) async => null),
+      GoRoute(
+        path: '/', 
+        builder: (_, __) => const Scaffold(
+          backgroundColor: AppColors.navyDark, 
+          body: Center(child: CircularProgressIndicator(color: AppColors.accentBlue)),
+        ),
+      ),
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),

@@ -32,8 +32,6 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
   late TextEditingController _addressCtrl;
   late TextEditingController _websiteCtrl;
   late TextEditingController _taxNumberCtrl;
-  late TextEditingController _currencyCtrl;
-  late TextEditingController _currencySymbolCtrl;
 
   String? _logoPath;
   String? _signaturePath;
@@ -49,8 +47,6 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
     _addressCtrl = TextEditingController();
     _websiteCtrl = TextEditingController();
     _taxNumberCtrl = TextEditingController();
-    _currencyCtrl = TextEditingController();
-    _currencySymbolCtrl = TextEditingController();
     
     // Defer populating fields until after the first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -68,8 +64,6 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
       _addressCtrl.text = company.address;
       _websiteCtrl.text = company.website;
       _taxNumberCtrl.text = company.taxNumber;
-      _currencyCtrl.text = company.currency;
-      _currencySymbolCtrl.text = company.currencySymbol;
       setState(() {
         _logoPath = company.logoPath;
         _signaturePath = company.signaturePath;
@@ -86,8 +80,6 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
     _addressCtrl.dispose();
     _websiteCtrl.dispose();
     _taxNumberCtrl.dispose();
-    _currencyCtrl.dispose();
-    _currencySymbolCtrl.dispose();
     super.dispose();
   }
 
@@ -132,8 +124,8 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
         signaturePath: _signaturePath,
         createdAt: currentCompany?.createdAt ?? DateTime.now().toIso8601String(),
         updatedAt: DateTime.now().toIso8601String(),
-        currency: _currencyCtrl.text.trim().isEmpty ? 'USD' : _currencyCtrl.text.trim().toUpperCase(),
-        currencySymbol: _currencySymbolCtrl.text.trim().isEmpty ? '\$' : _currencySymbolCtrl.text.trim(),
+        currency: currentCompany?.currency ?? 'USD',
+        currencySymbol: currentCompany?.currencySymbol ?? '\$',
         invoicePrefix: currentCompany?.invoicePrefix ?? 'INV',
         invoicePadding: currentCompany?.invoicePadding ?? 4,
         nextInvoiceNumber: currentCompany?.nextInvoiceNumber ?? 1,
@@ -238,21 +230,6 @@ class _CompanyProfileScreenState extends ConsumerState<CompanyProfileScreen> {
                   _buildTextField(controller: _websiteCtrl, label: 'Website', icon: Icons.language_outlined, type: TextInputType.url),
                   const SizedBox(height: 16),
                   _buildTextField(controller: _addressCtrl, label: 'Address', icon: Icons.location_on_outlined, maxLines: 3),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            
-            GlassContainer(
-              isDark: isDark,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildSectionTitle('Currency Settings'),
-                  const SizedBox(height: 16),
-                  _buildTextField(controller: _currencyCtrl, label: 'Currency Code (e.g. USD, PKR)', icon: Icons.payments_outlined),
-                  const SizedBox(height: 16),
-                  _buildTextField(controller: _currencySymbolCtrl, label: 'Currency Symbol (e.g. \$, Rs)', icon: Icons.money_outlined),
                 ],
               ),
             ),
