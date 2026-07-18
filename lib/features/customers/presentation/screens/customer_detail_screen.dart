@@ -65,7 +65,7 @@ class CustomerDetailScreen extends ConsumerWidget {
                     child: Text(customer.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                   ),
                   if (customer.company.isNotEmpty)
-                    Center(child: Text(customer.company, style: const TextStyle(color: AppColors.textSecondaryDark, fontSize: 16))),
+                    Center(child: Text(customer.company, style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 16))),
                   const SizedBox(height: 32),
                   
                   GlassContainer(
@@ -104,7 +104,7 @@ class CustomerDetailScreen extends ConsumerWidget {
                         children: [
                           const Text('Notes', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                           const SizedBox(height: 8),
-                          Text(customer.notes, style: const TextStyle(color: AppColors.textSecondaryDark, height: 1.5)),
+                          Text(customer.notes, style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, height: 1.5)),
                         ],
                       ),
                     ),

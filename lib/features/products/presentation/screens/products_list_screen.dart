@@ -210,7 +210,7 @@ class _ProductCard extends StatelessWidget {
                 ),
                 if (product.sku.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text('SKU: ${product.sku}', style: const TextStyle(color: AppColors.textSecondaryDark, fontSize: 13)),
+                  Text('SKU: ${product.sku}', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13)),
                 ],
                 if (product.category.isNotEmpty) ...[
                   const SizedBox(height: 8),
@@ -228,7 +228,7 @@ class _ProductCard extends StatelessWidget {
             ),
           ),
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: AppColors.textSecondaryDark),
+            icon: Icon(Icons.more_vert, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
             onSelected: (val) {
               if (val == 'edit') onEdit();
               if (val == 'delete') onDelete();

@@ -321,9 +321,9 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
                             ),
                           ),
                           if (_items.isEmpty)
-                            const Padding(
-                              padding: EdgeInsets.all(16),
-                              child: Text('No items added yet.', style: TextStyle(color: AppColors.textSecondaryDark)),
+                            Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Text('No items added yet.', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
                             )
                           else
                             ListView.separated(
@@ -367,7 +367,7 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text('Discount', style: TextStyle(color: AppColors.textSecondaryDark)),
+                              Text('Discount', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
                               SizedBox(
                                 width: 100,
                                 height: 36,
@@ -538,13 +538,14 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
   }
 
   Widget _buildSummaryRow(String label, double amount, String symbol, {bool isTotal = false}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
           style: TextStyle(
-            color: isTotal ? null : AppColors.textSecondaryDark,
+            color: isTotal ? null : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
             fontSize: isTotal ? 18 : 14,
             fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
           ),

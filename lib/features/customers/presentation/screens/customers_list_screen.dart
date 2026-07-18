@@ -131,14 +131,14 @@ class _CustomerCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     customer.company,
-                    style: const TextStyle(color: AppColors.textSecondaryDark, fontSize: 13),
+                    style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ],
             ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondaryDark),
+          Icon(Icons.chevron_right_rounded, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
         ],
       ),
     );

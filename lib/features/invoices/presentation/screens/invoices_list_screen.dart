@@ -165,9 +165,9 @@ class _InvoiceCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(invoice.invoiceNumber, style: const TextStyle(color: AppColors.textSecondaryDark, fontSize: 13)),
+                  Text(invoice.invoiceNumber, style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13)),
                   const SizedBox(height: 2),
-                  Text('Due: ${DateFormatter.formatForDisplay(invoice.dueDate)}', style: const TextStyle(color: AppColors.textTertiaryDark, fontSize: 12)),
+                  Text('Due: ${DateFormatter.formatForDisplay(invoice.dueDate)}', style: TextStyle(color: isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight, fontSize: 12)),
                 ],
               ),
               StatusPill(status: invoice.status),

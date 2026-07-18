@@ -92,7 +92,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       ),
                       const SizedBox(height: 24),
                       
-                      const Text('Invoice Status Breakdown', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                      Text('Invoice Status Breakdown', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: isDark ? Colors.white : AppColors.textPrimaryLight)),
                       const SizedBox(height: 16),
                       GlassContainer(
                         isDark: isDark,
@@ -229,11 +229,11 @@ class _SummaryCard extends StatelessWidget {
             child: Icon(icon, color: color, size: 20),
           ),
           const SizedBox(height: 12),
-          Text(title, style: const TextStyle(color: AppColors.textSecondaryDark, fontSize: 13)),
+          Text(title, style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13)),
           const SizedBox(height: 4),
           Text(
             CurrencyFormatter.formatCompact(value, symbol: symbol),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: isDark ? Colors.white : AppColors.textPrimaryLight),
           ),
         ],
       ),

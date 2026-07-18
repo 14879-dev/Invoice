@@ -46,9 +46,9 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(user?.name ?? 'User Name', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                        Text(user?.name ?? 'User Name', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : AppColors.textPrimaryLight)),
                         const SizedBox(height: 4),
-                        Text(user?.email ?? 'email@example.com', style: const TextStyle(color: AppColors.textSecondaryDark)),
+                        Text(user?.email ?? 'email@example.com', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
                       ],
                     ),
                   ),
@@ -58,9 +58,9 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             
             // Business Settings
-            const Padding(
-              padding: EdgeInsets.only(left: 8, bottom: 8),
-              child: Text('BUSINESS', style: TextStyle(color: AppColors.textSecondaryDark, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 1.2)),
+            Padding(
+              padding: const EdgeInsets.only(left: 8, bottom: 8),
+              child: Text('BUSINESS', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 1.2)),
             ),
             GlassContainer(
               isDark: isDark,
@@ -72,6 +72,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: 'Company Profile',
                     subtitle: 'Name, logo, contact, signature',
                     onTap: () => context.push('/settings/company'),
+                    isDark: isDark,
                   ),
                   const Divider(height: 1),
                   _SettingsTile(
@@ -79,6 +80,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: 'Invoice Defaults',
                     subtitle: 'Prefix, padding, terms & conditions',
                     onTap: () => context.push('/settings/company'), // It's all in one form right now
+                    isDark: isDark,
                   ),
                 ],
               ),
@@ -86,9 +88,9 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             
             // App Settings
-            const Padding(
-              padding: EdgeInsets.only(left: 8, bottom: 8),
-              child: Text('PREFERENCES', style: TextStyle(color: AppColors.textSecondaryDark, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 1.2)),
+            Padding(
+              padding: const EdgeInsets.only(left: 8, bottom: 8),
+              child: Text('PREFERENCES', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 1.2)),
             ),
             GlassContainer(
               isDark: isDark,
@@ -102,6 +104,7 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Theme settings coming soon')));
                     },
+                    isDark: isDark,
                   ),
                   const Divider(height: 1),
                   _SettingsTile(
@@ -111,6 +114,7 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Security settings coming soon')));
                     },
+                    isDark: isDark,
                   ),
                 ],
               ),
@@ -166,12 +170,14 @@ class _SettingsTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    required this.isDark,
   });
   
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
@@ -185,9 +191,9 @@ class _SettingsTile extends StatelessWidget {
         ),
         child: Icon(icon, color: AppColors.accentBlue, size: 20),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryDark)),
-      trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.textTertiaryDark),
+      title: Text(title, style: TextStyle(fontWeight: FontWeight.w600, color: isDark ? Colors.white : AppColors.textPrimaryLight)),
+      subtitle: Text(subtitle, style: TextStyle(fontSize: 12, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+      trailing: Icon(Icons.chevron_right_rounded, color: isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight),
       onTap: onTap,
     );
   }

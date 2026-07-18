@@ -75,7 +75,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text('Amount Due', style: TextStyle(color: AppColors.textSecondaryDark)),
+                                Text('Amount Due', style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
                                 const SizedBox(height: 4),
                                 Text(
                                   CurrencyFormatter.format(invoice.grandTotal, symbol: symbol),
@@ -96,7 +96,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   
-                  const Text('Items', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                  Text('Items', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: isDark ? Colors.white : AppColors.textPrimaryLight)),
                   const SizedBox(height: 8),
                   
                   GlassContainer(
@@ -146,7 +146,7 @@ class InvoiceDetailScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Notes', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.textSecondaryDark)),
+                          Text('Notes', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
                           const SizedBox(height: 8),
                           Text(invoice.notes),
                         ],
@@ -193,12 +193,13 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: AppColors.textSecondaryDark)),
+          Text(label, style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
         ],
       ),
@@ -222,13 +223,14 @@ class _SummaryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
           style: TextStyle(
-            color: isTotal ? null : AppColors.textSecondaryDark,
+            color: isTotal ? null : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
             fontSize: isTotal ? 16 : 14,
             fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
           ),
