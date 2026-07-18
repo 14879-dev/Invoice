@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/shared_widgets.dart';
+import '../../../../core/providers/app_settings_provider.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../providers/dashboard_provider.dart';
 
@@ -17,6 +18,8 @@ class DashboardScreen extends ConsumerWidget {
     final user = ref.watch(authStateProvider).valueOrNull;
     final statsAsync = ref.watch(dashboardStatsProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final settings = ref.watch(appSettingsProvider);
+    final symbol = settings.currencySymbol;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -99,7 +102,7 @@ class DashboardScreen extends ConsumerWidget {
                         child: Text('Error loading dashboard: $e',
                             style: const TextStyle(color: AppColors.coral)),
                       ),
-                      data: (stats) => _DashboardContent(stats: stats, isDark: isDark),
+                      data: (stats) => _DashboardContent(stats: stats, isDark: isDark, symbol: symbol),
                     ),
                   ]),
                 ),
@@ -120,9 +123,10 @@ class DashboardScreen extends ConsumerWidget {
 }
 
 class _DashboardContent extends StatelessWidget {
-  const _DashboardContent({required this.stats, required this.isDark});
+  const _DashboardContent({required this.stats, required this.isDark, required this.symbol});
   final DashboardStats stats;
   final bool isDark;
+  final String symbol;
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +135,7 @@ class _DashboardContent extends StatelessWidget {
       children: [
         const SizedBox(height: 16),
         // Revenue card
-        _RevenueCard(stats: stats, isDark: isDark),
+        _RevenueCard(stats: stats, isDark: isDark, symbol: symbol),
         const SizedBox(height: 16),
         // Quick actions
         _QuickActions(),
@@ -170,16 +174,17 @@ class _DashboardContent extends StatelessWidget {
           )
         else
           ...stats.recentActivity.asMap().entries.map((entry) =>
-              _ActivityItem(item: entry.value, isDark: isDark)),
+              _ActivityItem(item: entry.value, isDark: isDark, symbol: symbol)),
       ],
     );
   }
 }
 
 class _RevenueCard extends StatelessWidget {
-  const _RevenueCard({required this.stats, required this.isDark});
+  const _RevenueCard({required this.stats, required this.isDark, required this.symbol});
   final DashboardStats stats;
   final bool isDark;
+  final String symbol;
 
   @override
   Widget build(BuildContext context) {
@@ -219,7 +224,7 @@ class _RevenueCard extends StatelessWidget {
           const SizedBox(height: 8),
           AnimatedCounter(
             value: stats.totalRevenue,
-            prefix: '\$',
+            prefix: symbol,
             decimals: 2,
             style: TextStyle(
               fontSize: 36,
@@ -233,7 +238,7 @@ class _RevenueCard extends StatelessWidget {
             children: [
               _MiniStat(
                 label: 'Pending',
-                value: CurrencyFormatter.formatCompact(stats.pendingAmount),
+                value: CurrencyFormatter.formatCompact(stats.pendingAmount, symbol: symbol),
                 color: AppColors.amber,
                 isDark: isDark,
               ),
@@ -470,15 +475,16 @@ class _MiniChartCard extends StatelessWidget {
 }
 
 class _ActivityItem extends StatelessWidget {
-  const _ActivityItem({required this.item, required this.isDark});
+  const _ActivityItem({required this.item, required this.isDark, required this.symbol});
   final Map<String, dynamic> item;
   final bool isDark;
+  final String symbol;
 
   @override
   Widget build(BuildContext context) {
     final status = item['status'] as String? ?? 'draft';
     final amount = (item['grand_total'] as num?)?.toDouble() ?? 0;
-    final symbol = item['currency_symbol'] as String? ?? '\$';
+    final invoiceSymbol = item['currency_symbol'] as String? ?? symbol;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -520,7 +526,7 @@ class _ActivityItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '$symbol${amount.toStringAsFixed(2)}',
+                  CurrencyFormatter.format(amount, symbol: invoiceSymbol),
                   style: TextStyle(
                     color: status == 'paid' 
                         ? (isDark ? AppColors.mintGreen : Color.lerp(AppColors.mintGreen, Colors.black, 0.45)) 
